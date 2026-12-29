@@ -12,9 +12,9 @@ This repo is **a template, not a runtime**. To use it:
    /aios:company --create
    ```
 
-   The `/aios:company` command clones this template, walks you through filling in the 10 context files (interview-driven), pushes to your new venture-context repo (typically `{your-org}/venture-context`), and registers it in your `USER.md`.
+   The `/aios:company` command clones this template, walks you through filling in the 13 context files (interview-driven), pushes to your new company repo (typically `{your-org}/{your-company}-context`), and registers it in your `USER.md`.
 
-2. **Mounting an existing company's venture-context** (you got an invite from a teammate):
+2. **Mounting a company that already exists** (you got an invite from a teammate):
 
    ```
    /aios:company --mount {url}
@@ -22,7 +22,7 @@ This repo is **a template, not a runtime**. To use it:
 
 ## What's inside
 
-### `context/` — the canonical 10 context files
+### `context/` — the 13 context files
 
 The structure a company's knowledge ships in. Layered by purpose:
 
@@ -31,22 +31,25 @@ The structure a company's knowledge ships in. Layered by purpose:
 - `positioning.md` — category, narrative, worthy rivals
 - `personas.md` — who it serves
 - `primitives.md` — core technical/conceptual IP
+- `origin-story.md` — why the company exists, and what it learned the hard way
 
 **Layer 2 — Operations:**
 - `gtm.md` — go-to-market motion
 - `offerings.md` — products / services catalog
 - `pricing.md` — pricing model + tiers
 - `culture.md` — values, decision frameworks, rituals
+- `market.md` — competitive landscape, macro forces, where things are going
 
-**Layer 3 — Brand:**
-- `design.md` — visual + voice design system (per Google's design.md spec)
+**Layer 3 — Brand + Voice:**
+- `voice.md` — **required.** How the company speaks. Every session writing in its name reads it
+- `design.md` — visual design system (Google's design.md format). The deck and content agents read its tokens
 - `brand.md` — URL pointers to logos / fonts / palette / asset library
 
 When an operator runs `/aios:company --sync {your-company}`, these files land at `vault/00 - notes/context/ventures/{your-company}/` in their vault.
 
 ### `CLAUDE.md` — Claude operating manual (root-level)
 
-How Claude should act when working in this company's context: voice, tradeoff rules, escalation triggers, communication boundaries. Composes with each operator's personal `INTENT.md` (operator-side autonomy levels + company-side operating principles).
+How Claude should act when working in this company's context: voice, tradeoff rules, escalation triggers, communication boundaries. It lands beside the context files, at `vault/00 - notes/context/ventures/{your-company}/CLAUDE.md`. Composes with each operator's personal `INTENT.md` (operator-side autonomy levels + company-side operating principles).
 
 ### Optional infra folders (top-level)
 
@@ -56,8 +59,8 @@ Beyond context, a company can distribute **its own infra** to operators who moun
 |---|---|---|
 | `agents/` | `agents/{your-company}/` | Company-specific agents (e.g. `acme-board-prep`, `acme-onboarding`) |
 | `plugins/<plugin>/` | `plugins/{your-company}/<plugin>/` | Company-distributed Claude Code plugins — self-contained bundles of slash commands + plugin-scoped agents/skills/hooks/MCPs |
-| `hooks/` | `hooks/{your-company}/` | Company-specific event hooks |
-| `mcps/` | `mcps/{your-company}/` | Company-specific MCP servers (e.g. integration with your CRM / billing) |
+| `hooks/` | `hooks/{your-company}/` | Company-specific event hooks. **Copied, not switched on:** each person decides (see [`hooks/README.md`](./hooks/README.md)) |
+| `mcps/` | `mcps/{your-company}/` | Company-specific MCP servers (e.g. your CRM or billing). **Copied, not connected:** each person signs in with their own account (see [`mcps/README.md`](./mcps/README.md)) |
 | `skills/` | `skills/{your-company}/` | Company-specific Agent Skills |
 | `templates/` | `templates/{your-company}/` | Company-specific templates (proposal, contract, deck shapes) |
 
@@ -73,7 +76,7 @@ Scaffolded as commented-out, uncomment to activate:
 
 ## Naming convention
 
-Recommended repo name when you fork: `{your-org}/venture-context` (e.g. `acme/venture-context`, `sovrahq/venture-context`). The `/aios:company --create` flow uses this default.
+Name the repo `{your-org}/{your-company}-context`, for example `acme/acme-context`. `/aios:company --create` uses this by default, and `--mount` reads the company's short name from it. A repo with another name works too: the short name is then read from `agents/onboarding-{your-company}.md`.
 
 ## License
 

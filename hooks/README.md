@@ -1,30 +1,23 @@
 # HOOKS — {Company}-specific hooks
 
-> Optional company-distributed hooks. When an operator runs `/aios:company --sync {your-company}`, the contents of this folder land at `hooks/{your-company}/` in their AIOS vault.
+> Optional. When someone runs `/aios:company --sync {your-company}`, what you put here lands at `hooks/{your-company}/` in their AIOS vault. With only this README in the folder, nothing is sent, and that's fine: most companies share context alone.
 
-## Why distribute hooks at the company level?
+## What goes here
 
-Companies have shared operational patterns that aren't general enough to live in canonical AIOS bundles. Examples:
+Scripts Claude Code runs at a moment you choose: when a session starts, before a tool is used, when a prompt is sent. For example, `acme-start.py`, which adds this week's priorities to each new session.
 
-- **agents:** `acme-board-prep` (knows how Acme runs board meetings), `acme-customer-rescue` (knows the Acme escalation playbook)
-- **commands:** `/aios:acme-sync-pipeline` (refreshes Acme's CRM pipeline view), `/aios:acme-month-end` (Acme's month-end closing routine)
-- **hooks:** UserPromptSubmit hooks that inject Acme-specific context
-- **mcps:** Company-internal MCP servers (CRM, billing system, internal-tool wrappers)
-- **skills:** SKILL.md folders for company-specific patterns
-- **templates:** Proposal / contract / deck shapes specific to the company
+## They arrive switched off
 
-## Naming convention
+A sync copies the file and stops there. A hook runs by itself on someone's computer, so each person decides to switch it on: they add it to `~/.claude/settings.json`, pointing at `~/aios/hooks/{your-company}/{file}`. For each hook, write here:
 
-When you add content to this folder, the AIOS naming convention for company-distributed infra is:
+- what it does, in one sentence, and what it reads
+- the exact lines to add, and how to take them out
 
-- For single files (e.g. agents, commands): use `{your-company}-{name}.md` — e.g. `acme-board-prep.md`. When mounted, it becomes addressable as `{name}` at the namespaced path.
-- For skill folders / hook scripts: use whatever name makes sense — they live in `hooks/{your-company}/` regardless.
+## Naming
 
-## Empty folder = no shipment
+Any name works, since the folder already says whose it is. The framework's own hooks live in `hooks/`, grouped by what they're for (`hooks/context/`, `hooks/vault/`, `hooks/pipeline/`…).
 
-If this folder is empty (just this README), operators who mount {your-company} won't get any hooks in their vault. That's fine — most companies don't ship custom hooks; context alone is enough.
 
 ## See also
 
-- The AIOS `/aios:company` command reference (in [The-AIOS/aios](https://github.com/The-AIOS/aios))
-- AIOS canonical hooks at the framework level: `hooks/aios-*/` (or relevant location)
+- The `/aios:company` command and [`EXTENSION-MAP.md`](https://github.com/The-AIOS/aios/blob/main/EXTENSION-MAP.md) in [The-AIOS/aios](https://github.com/The-AIOS/aios), which has every kind of extension in one table

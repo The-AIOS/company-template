@@ -203,7 +203,7 @@ jobs:
           #    this list with any brand you catch. Do NOT read it as "these
           #    brands are banned everywhere": scaffolded repos skip this job.
           for b in Sovra ChuyCepeda; do
-            HITS=$(grep -rn "$b" . --include='*.md' --exclude-dir='.git' 2>/dev/null || true)
+            HITS=$(grep -rni "$b" . --include='*.md' --exclude-dir='.git' 2>/dev/null || true)
             if [ -n "$HITS" ]; then
               echo "::error::Template example names the real brand '$b'. Use a register archetype instead."
               echo "$HITS"
@@ -357,8 +357,7 @@ jobs:
 
           # 1b. Operator-personal home subdirs (other than ~/aios/, the canonical
           # framework path that resolves on all operator machines via symlink or
-          # real clone). ~/obsidian/ is chuy's symlink target; sarah uses ~/aios/
-          # directly. Other ~/ subdirs (~/cowork/, ~/Downloads/, ~/Desktop/) are
+          # real clone). Other ~/ subdirs (~/cowork/, ~/Downloads/, ~/Desktop/) are
           # operator-personal too. Shared context should use ~/aios/ or env vars
           # like $HOME, not hardcoded subdirs.
           if grep -rE '~/(obsidian|cowork|code/the-aios)/' context/ agents/ skills/ templates/ hooks/ mcps/ plugins/ 2>/dev/null; then

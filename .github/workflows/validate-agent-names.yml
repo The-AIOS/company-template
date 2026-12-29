@@ -29,7 +29,15 @@ jobs:
             echo "Running on company-template — skipping (templates use {company} placeholder)"
             exit 0
           fi
-          VENTURE="${REPO_NAME%-context}"
+          # The company's short name is the one its onboarding companion carries. A repo
+          # called {org}/venture-context (the old default) says nothing about whose it is,
+          # and read from there the name came out as "venture", so a new company failed this
+          # check on its first push.
+          VENTURE=""
+          for o in agents/onboarding-*.md; do
+            [ -f "$o" ] && VENTURE=$(basename "$o" .md) && VENTURE="${VENTURE#onboarding-}" && break
+          done
+          [ -n "$VENTURE" ] || VENTURE="${REPO_NAME%-context}"
           echo "Venture detected: $VENTURE"
           echo ""
 

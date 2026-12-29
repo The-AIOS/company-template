@@ -106,24 +106,27 @@ When Claude is doing work involving {Company}, the canonical context lives in th
 - `positioning.md` — category + worthy rivals
 - `personas.md` — who we serve
 - `primitives.md` — core IP
+- `origin-story.md` — why we exist
 - `gtm.md` — go-to-market
 - `offerings.md` — products / services
 - `pricing.md` — pricing structure
 - `culture.md` — values + decision frameworks
-- `design.md` — visual + voice system
+- `market.md` — landscape + forces
+- `voice.md` — how we speak. **Read it before writing anything in {Company}'s name**
+- `design.md` — visual design system
 - `brand.md` — asset URL pointers
 
-If a question depends on context that isn't in these files, ask before assuming. Don't invent {Company} positions.
+If a question depends on context that isn't in these files, ask before assuming. Don't invent {Company} positions. When you state something about {Company}, name the file it comes from. When you find nothing, say which files you looked in: not written here isn't the same as not true.
 
 ---
 
 ## Maintenance
 
-This file is part of the `{your-org}/venture-context` repo. Whoever has write access to that repo updates this file. Operators receive updates via `/aios:company --sync {company}`.
+This file is part of the `{org}/{company}-context` repo. Whoever has write access to that repo updates this file. Operators receive updates via `/aios:company --sync {company}`.
 
 To customize for your company:
 1. Replace every `{Company}` placeholder with your company name
 2. Replace every `{...}` placeholder with your real content (1-2 sentences each is usually enough)
 3. Delete `*EXAMPLE:*` lines once you've replaced them
-4. Push to your venture-context repo
+4. Push to your company's context repo
 5. Operators on the next `/aios:company --sync` pull the updates
