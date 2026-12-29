@@ -62,16 +62,17 @@ Operator's USER.md ## Companies (mounted)
   → reads .{company}-sync tracker (hash + date)
   → diffs against remote HEAD
   → cascades context/ → vault/00 - notes/context/ventures/{company}/
+  → copies the root CLAUDE.md beside them
   → cascades agents/, plugins/, templates/, etc. → {layer}/{company}/
        ↓
-onboarding-{company} agent (auto-fires after --mount, offers after --sync)
+onboarding-{company} agent (starts after --mount, offered after --sync)
   → reads voice.md for register calibration
   → reads about_venture + origin-story + positioning + culture in compelling voice
   → role-calibrates rest of the walk based on operator's declared role
        ↓
-/today (next morning)
+/aios:today (next morning)
   → scans .{company}-sync tracker for freshness
-  → surfaces venture-context updates in operator's daily plan
+  → surfaces company context updates in operator's daily plan
 ```
 
 The relationship is read-only: `/aios:company --sync` pulls from this canonical into operator vaults. Operators never write back to this folder from their vault — they PR to this repo directly when they want to contribute.
@@ -80,9 +81,9 @@ The relationship is read-only: `/aios:company --sync` pulls from this canonical 
 
 ## How to populate this folder
 
-The cleanest path is `/aios:company --create` from an AIOS-enabled vault — that flow runs an interview, drafts each file, and pushes to a new venture-context repo. See [The-AIOS/company-template](https://github.com/The-AIOS/company-template) (this repo's source) for the canonical scaffold.
+The cleanest path is `/aios:company --create` from an AIOS-enabled vault — that flow runs an interview, drafts each file, and pushes to a new `{company}-context` repo. See [The-AIOS/company-template](https://github.com/The-AIOS/company-template) (this repo's source) for the canonical scaffold.
 
-For existing companies migrating onto AIOS: clone the template, fill in each file at your own pace, push to your venture-context repo, then teammates `--mount` it.
+For existing companies migrating onto AIOS: clone the template, fill in each file at your own pace, push to your `{company}-context` repo, then teammates `--mount` it.
 
 ---
 

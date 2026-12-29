@@ -1,30 +1,24 @@
-# MCPS — {Company}-specific mcps
+# MCPS — {Company}-specific MCP servers
 
-> Optional company-distributed mcps. When an operator runs `/aios:company --sync {your-company}`, the contents of this folder land at `mcps/{your-company}/` in their AIOS vault.
+> Optional. When someone runs `/aios:company --sync {your-company}`, what you put here lands at `mcps/{your-company}/` in their AIOS vault. With only this README in the folder, nothing is sent, and that's fine: most companies share context alone.
 
-## Why distribute mcps at the company level?
+## What goes here
 
-Companies have shared operational patterns that aren't general enough to live in canonical AIOS bundles. Examples:
+Connectors to your own systems, such as a CRM or billing: one folder each, `{name}-mcp/`, with its code, a `requirements.txt` or `package.json`, and a README.
 
-- **agents:** `acme-board-prep` (knows how Acme runs board meetings), `acme-customer-rescue` (knows the Acme escalation playbook)
-- **commands:** `/aios:acme-sync-pipeline` (refreshes Acme's CRM pipeline view), `/aios:acme-month-end` (Acme's month-end closing routine)
-- **hooks:** UserPromptSubmit hooks that inject Acme-specific context
-- **mcps:** Company-internal MCP servers (CRM, billing system, internal-tool wrappers)
-- **skills:** SKILL.md folders for company-specific patterns
-- **templates:** Proposal / contract / deck shapes specific to the company
+## They arrive disconnected
 
-## Naming convention
+A sync copies the folder and stops there. Each person connects it on their own computer, with their own account:
 
-When you add content to this folder, the AIOS naming convention for company-distributed infra is:
+1. Install what it needs, as its README says.
+2. `claude mcp add {name} --scope user -- {command}`
+3. Start a new session, and check it with `claude mcp list`.
 
-- For single files (e.g. agents, commands): use `{your-company}-{name}.md` — e.g. `acme-board-prep.md`. When mounted, it becomes addressable as `{name}` at the namespaced path.
-- For skill folders / hook scripts: use whatever name makes sense — they live in `mcps/{your-company}/` regardless.
+**Never put a key or a token in this repo.** Each README says which one is needed and where each person gets theirs.
 
-## Empty folder = no shipment
+The framework's own connectors live in `mcps/*-mcp/`. If yours already exists there, use that one.
 
-If this folder is empty (just this README), operators who mount {your-company} won't get any mcps in their vault. That's fine — most companies don't ship custom mcps; context alone is enough.
 
 ## See also
 
-- The AIOS `/aios:company` command reference (in [The-AIOS/aios](https://github.com/The-AIOS/aios))
-- AIOS canonical mcps at the framework level: `mcps/aios-*/` (or relevant location)
+- The `/aios:company` command and [`EXTENSION-MAP.md`](https://github.com/The-AIOS/aios/blob/main/EXTENSION-MAP.md) in [The-AIOS/aios](https://github.com/The-AIOS/aios), which has every kind of extension in one table
